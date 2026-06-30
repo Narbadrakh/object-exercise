@@ -1,4 +1,4 @@
-console.log("hello")
+console.log("hello");
 /* ============================================================
    LESSON 8 — OBJECTS: EXERCISES + TEST CASES  (EASY EDITION)
    ------------------------------------------------------------
@@ -62,14 +62,12 @@ console.log("hello")
 // ----- 1. Build an object -----
 // Write `makeUser()` that takes NO input and RETURNS the object { name: "Sam", age: 20 }.
 // your code here
-function makeUser(){
-return{name: "Sam",
-    age: 20
-};
-} 
-console.log(makeUser())
-console.log(makeUser().name)
-console.log(typeof makeUser())
+function makeUser() {
+  return { name: "Sam", age: 20 };
+}
+console.log(makeUser());
+console.log(makeUser().name);
+console.log(typeof makeUser());
 // console.log(makeUser());
 // TEST 1:  makeUser().name      ->  "Sam"
 // TEST 2:  makeUser().age       ->  20
@@ -78,12 +76,12 @@ console.log(typeof makeUser())
 // ----- 2. Read with a dot -----
 // Write `getName(user)` that RETURNS the `name` property of the object passed in.
 // your code here
-function getName(user){
-return user.name;
+function getName(user) {
+  return user.name;
 }
-console.log(getName({name: "Ada", age: 30}));
-console.log(getName({name: "Bo"}));
-console.log(getName({name: ""}));
+console.log(getName({ name: "Ada", age: 30 }));
+console.log(getName({ name: "Bo" }));
+console.log(getName({ name: "" }));
 // console.log(getName({ name: "Ada", age: 30 }));
 // TEST 1:  getName({ name: "Ada", age: 30 })  ->  "Ada"
 // TEST 2:  getName({ name: "Bo" })            ->  "Bo"
@@ -93,12 +91,12 @@ console.log(getName({name: ""}));
 // Write `getValue(obj, key)` that RETURNS the value behind `key`. The key is in a
 // variable, so you MUST use bracket access obj[key] (dot would look for "key" literally).
 // your code here
-function getValue(obj, key){
-return obj[key]
+function getValue(obj, key) {
+  return obj[key];
 }
 console.log(getValue({ a: 1, b: 2 }, "b"));
 console.log(getValue({ color: "red" }, "color"));
-console.log(getValue({ a: 1,}, "missing"));
+console.log(getValue({ a: 1 }, "missing"));
 // console.log(getValue({ a: 1, b: 2 }, "b"));
 // TEST 1:  getValue({ a: 1, b: 2 }, "b")        ->  2
 // TEST 2:  getValue({ color: "red" }, "color")  ->  "red"
@@ -111,11 +109,12 @@ console.log(getValue({ a: 1,}, "missing"));
 // ----- 4. Update a property -----
 // Write `setAge(user, newAge)` that sets user.age to newAge and RETURNS the same user.
 // your code here
-function setAge(user, newAge){
-user.age = newAge; return user;
+function setAge(user, newAge) {
+  user.age = newAge;
+  return user;
 }
-console.log(setAge({name: "Sam", age: 20 }, 21));
-console.log(setAge({age: 5 }, 0));
+console.log(setAge({ name: "Sam", age: 20 }, 21));
+console.log(setAge({ age: 5 }, 0));
 // console.log(setAge({ name: "Sam", age: 20 }, 21));
 // TEST 1:  setAge({ name: "Sam", age: 20 }, 21).age  ->  21
 // TEST 2:  setAge({ name: "Sam", age: 20 }, 21).name ->  "Sam"   (other keys untouched)
@@ -125,12 +124,13 @@ console.log(setAge({age: 5 }, 0));
 // Write `addField(obj, key, value)` that adds key = value to obj and RETURNS obj.
 // Use bracket set: obj[key] = value.
 // your code here
-function addFrield(obj, key, value){ obj[key]= value;
-return obj
+function addFrield(obj, key, value) {
+  obj[key] = value;
+  return obj;
 }
-console.log(addFrield({ name: "Sam"}, "age", 20))
-console.log(addFrield({}, "x", 5). x)
-console.log(addFrield({a: 1},"a", 9).a) 
+console.log(addFrield({ name: "Sam" }, "age", 20));
+console.log(addFrield({}, "x", 5).x);
+console.log(addFrield({ a: 1 }, "a", 9).a);
 
 // console.log(addField({ name: "Sam" }, "age", 20));
 // TEST 1:  addField({ name: "Sam" }, "age", 20).age   ->  20
@@ -141,11 +141,13 @@ console.log(addFrield({a: 1},"a", 9).a)
 // Write `removeField(obj, key)` that deletes that key from obj and RETURNS obj.
 // Hint: delete obj[key].
 // your code here
-function removeField(obj, key){
-delete obj[key]; return obj;
+function removeField(obj, key) {
+  delete obj[key];
+  return obj;
 }
 console.log("a" in removeField({ a: 1, b: 2 }, "a"));
 console.log("b" in removeField({ a: 1, b: 2 }, "a"));
+console.log(removeField({ a: 1, b: 2 }, "a").b);
 
 // console.log(removeField({ a: 1, b: 2 }, "a"));
 // TEST 1:  "a" in removeField({ a: 1, b: 2 }, "a")     ->  false
@@ -156,7 +158,12 @@ console.log("b" in removeField({ a: 1, b: 2 }, "a"));
 // Write `hasField(obj, key)` that RETURNS true if the key exists, false otherwise.
 // Hint: key in obj.  (Note: a key holding undefined still counts as existing — use `in`.)
 // your code here
-
+function hasField(obj, key) {
+  return key in obj;
+}
+console.log(hasField({ a: 1 }, "a"));
+console.log(hasField({ a: 1 }, "b"));
+console.log(hasField({ a: undefined }, "a"));
 // console.log(hasField({ a: 1 }, "a"));
 // TEST 1:  hasField({ a: 1 }, "a")        ->  true
 // TEST 2:  hasField({ a: 1 }, "b")        ->  false
@@ -167,6 +174,13 @@ console.log("b" in removeField({ a: 1, b: 2 }, "a"));
 // is missing, treat it as 0 first (so it becomes 1).
 // Hint: obj[key] = (obj[key] || 0) + 1.
 // your code here
+function incermentField(obj, key) {
+  obj[key] = (obj[key] || 0) + 1;
+  return obj;
+}
+console.log(incermentField({ a: 1 }, "a").a);
+console.log(incermentField({}, "new").new);
+console.log(incermentField({ a: 0 }, "a").a);
 
 // console.log(incrementField({ a: 1 }, "a"));
 // TEST 1:  incrementField({ a: 1 }, "a").a       ->  2
@@ -180,7 +194,14 @@ console.log("b" in removeField({ a: 1, b: 2 }, "a"));
 // ----- 9. Reach into a nested object -----
 // Write `getCity(user)` that RETURNS user.address.city (an object inside an object).
 // your code here
-
+function getCity(user) {
+  return user.address.city;
+}
+console.log(
+  getCity({ name: "Sam", address: { city: "Lagos", zip: "100001" } }),
+);
+console.log(getCity({ address: { city: "Paris" } }));
+console.log(getCity({ address: { city: "", zip: "0" } }));
 // console.log(getCity({ name: "Sam", address: { city: "Lagos", zip: "100001" } }));
 // TEST 1:  getCity({ name: "Sam", address: { city: "Lagos" } })  ->  "Lagos"
 // TEST 2:  getCity({ address: { city: "Paris" } })               ->  "Paris"
@@ -190,7 +211,16 @@ console.log("b" in removeField({ a: 1, b: 2 }, "a"));
 // Write `valueOr(obj, key, fallback)` that RETURNS obj[key] if the key EXISTS, else fallback.
 // Hint: if (key in obj) return obj[key]; else return fallback.
 // your code here
-
+function value0r(obj, key, fallback) {
+  if (key in obj) {
+    return obj[key];
+  } else {
+    return fallback;
+  }
+}
+console.log(value0r({ a: 1 }, "a", 0));
+console.log(value0r({ a: 1 }, "b", 0));
+console.log(value0r({ a: 0 }, "a", 99));
 // console.log(valueOr({ a: 1 }, "a", 0));
 // TEST 1:  valueOr({ a: 1 }, "a", 0)          ->  1
 // TEST 2:  valueOr({ a: 1 }, "b", 0)          ->  0
@@ -201,7 +231,26 @@ console.log("b" in removeField({ a: 1, b: 2 }, "a"));
 // that adds 1 to its OWN count and RETURNS the new count.
 // Hint: { count: 0, inc() { this.count++; return this.count; } }  — `this` is the object.
 // your code here
-
+function makeCounter() {
+  return {
+    count: 0,
+    inc() {
+      this.count++;
+      return this.count;
+    },
+  };
+}
+const c = makeCounter();
+console.log(c.inc());
+const a = makeCounter();
+a.inc();
+a.inc();
+a.count;
+console.log(a.count);
+const b = makeCounter();
+b.inc();
+b.count;
+console.log(b.count);
 // const c = makeCounter(); console.log(c.inc());
 // TEST 1:  makeCounter().count        ->  0
 // TEST 2:  const a = makeCounter(); a.inc(); a.inc();  a.count   ->  2
@@ -211,7 +260,22 @@ console.log("b" in removeField({ a: 1, b: 2 }, "a"));
 // Write `makeBank(start)` that RETURNS an object with balance: start and two methods:
 // deposit(n) adds n to the balance, withdraw(n) subtracts n; both RETURN the new balance.
 // your code here
-
+function makeBank(start){
+return {
+balance: start,
+deposit(n) {
+  this.balance += n;
+  return this.balance;
+},
+withdraw(n){
+  this.balance -= n;
+  return this.balance;
+}
+};
+}
+const acct = makeBank(100); console.log(acct.deposit(50));
+const x = makeBank(100); x.deposit(50); x.withdraw(30); console.log(x.balance);
+console.log(makeBank(0).balance)
 // const acct = makeBank(100); console.log(acct.deposit(50));
 // TEST 1:  makeBank(100).deposit(50)   ->  150
 // TEST 2:  const x = makeBank(100); x.deposit(50); x.withdraw(30); x.balance   ->  120
@@ -225,7 +289,14 @@ console.log("b" in removeField({ a: 1, b: 2 }, "a"));
 // Write `countKeys(obj)` that RETURNS how many keys the object has.
 // Hint: loop `for (const k in obj) count++`  OR  Object.keys(obj).length.
 // your code here
-
+function countKeys(obj){
+let count = 0
+for(const k in obj) count++
+return count
+}
+console.log(countKeys({a:1, b:2, c: 3}));
+console.log(countKeys({}));
+console.log(countKeys({x:5}))
 // console.log(countKeys({ a: 1, b: 2, c: 3 }));
 // TEST 1:  countKeys({ a: 1, b: 2, c: 3 })  ->  3
 // TEST 2:  countKeys({})                    ->  0
@@ -431,7 +502,7 @@ const SCHOOL = {
       teacher: "Ms. Bola",
       students: {
         cleo: { math: 100, english: 90, science: 80 }, // average 90
-        dare: { math: 60, english: 60, science: 60 },  // average 60
+        dare: { math: 60, english: 60, science: 60 }, // average 60
       },
     },
   },
@@ -463,4 +534,3 @@ const SCHOOL = {
    All 3 tests match for an exercise = you got it right.
    Any mismatch = a bug to hunt. Happy object-ing!
    ============================================================ */
- 
